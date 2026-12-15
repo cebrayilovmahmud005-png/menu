@@ -14,7 +14,7 @@ def _menu_context(request, restaurant, categories, items, active_category=""):
         "items": items,
         "active_category": active_category,
         # Localized restaurant fields with sensible fallback
-        "r_name": restaurant.name,
+        "r_name": restaurant.localized("name", lang),
         "r_desc": restaurant.localized("description", lang),
     }
     if restaurant.latitude and restaurant.longitude:
@@ -61,6 +61,11 @@ def public_menu(request, slug):
     lang = ctx["lang"]
     for category in ctx["categories"]:
         category.display_name = category.localized("name", lang)
+        # Template renders category.items.all (prefetched instances), which are
+        # separate objects from `items` — set localized fields on both.
+        for item in category.items.all():
+            item.display_name = item.localized("name", lang)
+            item.display_description = item.localized("description", lang)
     for item in items:
         item.display_name = item.localized("name", lang)
         item.display_description = item.localized("description", lang)

@@ -1,4 +1,5 @@
 {% extends "owner/owner_nav.html" %}
+{% load i18n %}
 {% block title %}Restaurant Settings — Owner{% endblock %}
 {% block page_title %}Restaurant Settings{% endblock %}
 {% block content %}
@@ -19,7 +20,7 @@
       </div>
       {% endfor %}
       <div class="border-t border-slate-200 pt-5">
-        <button type="submit" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition">Save settings</button>
+        <button type="submit" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Save" %} settings</button>
       </div>
     </form>
   </div>

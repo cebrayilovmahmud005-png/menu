@@ -1,8 +1,9 @@
 {% extends "owner/owner_nav.html" %}
+{% load i18n %}
 {% block title %}Products — Owner{% endblock %}
 {% block page_title %}Products{% endblock %}
 {% block header_actions %}
-<a href="{% url 'owner:item_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">+ Add Product</a>
+<a href="{% url 'owner:item_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">+ Add {% trans "Product" %}</a>
 {% endblock %}
 {% block content %}
 <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -16,8 +17,8 @@
     </select>
     <select name="available" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
       <option value="">All</option>
-      <option value="yes" {% if availability == 'yes' %}selected{% endif %}>Available</option>
-      <option value="no" {% if availability == 'no' %}selected{% endif %}>Unavailable</option>
+      <option value="yes" {% if availability == 'yes' %}selected{% endif %}>{% trans "Available" %}</option>
+      <option value="no" {% if availability == 'no' %}selected{% endif %}>{% trans "Unavailable" %}</option>
     </select>
     <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition">Filter</button>
     <a href="{% url 'owner:item_list' %}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition">Reset</a>
@@ -28,11 +29,11 @@
     <table class="w-full text-left text-sm">
       <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
         <tr>
-          <th class="px-6 py-3 font-medium">Product</th>
-          <th class="px-6 py-3 font-medium">Category</th>
-          <th class="px-6 py-3 font-medium">Price</th>
-          <th class="px-6 py-3 font-medium">Availability</th>
-          <th class="px-6 py-3 font-medium text-right">Actions</th>
+          <th class="px-6 py-3 font-medium">{% trans "Product" %}</th>
+          <th class="px-6 py-3 font-medium">{% trans "Category" %}</th>
+          <th class="px-6 py-3 font-medium">{% trans "Price" %}</th>
+          <th class="px-6 py-3 font-medium">{% trans "Availability" %}</th>
+          <th class="px-6 py-3 font-medium text-right">{% trans "Actions" %}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
@@ -54,13 +55,13 @@
           <td class="px-6 py-4 text-slate-600">{{ item.category.name|default:"-" }}</td>
           <td class="px-6 py-4 font-medium text-slate-900">{{ item.price }}</td>
           <td class="px-6 py-4">
-            {% if item.is_available %}<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">Available</span>{% else %}<span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700">Unavailable</span>{% endif %}
+            {% if item.is_available %}<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">{% trans "Available" %}</span>{% else %}<span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700">{% trans "Unavailable" %}</span>{% endif %}
           </td>
           <td class="px-6 py-4 text-right">
             <div class="flex items-center justify-end gap-2">
-              <a href="{% url 'owner:item_edit' item.pk %}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition">Edit</a>
+              <a href="{% url 'owner:item_edit' item.pk %}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition">{% trans "Edit" %}</a>
               <form method="post" action="{% url 'owner:item_toggle' item.pk %}">{% csrf_token %}<button type="submit" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition">{% if item.is_available %}Mark unavailable{% else %}Mark available{% endif %}</button></form>
-              <form method="post" action="{% url 'owner:item_delete' item.pk %}" onsubmit="return confirm('Delete this product permanently?');">{% csrf_token %}<button type="submit" class="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 transition">Delete</button></form>
+              <form method="post" action="{% url 'owner:item_delete' item.pk %}" onsubmit="return confirm('Delete this product permanently?');">{% csrf_token %}<button type="submit" class="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 transition">{% trans "Delete" %}</button></form>
             </div>
           </td>
         </tr>

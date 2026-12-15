@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1c1917">
-  <title>{{ restaurant.name }} — Menu</title>
+  <meta name="theme-color" content="#172A2B">
+  <title>{{ r_name }} — Menu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -16,9 +16,9 @@
             sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
           },
           colors: {
-            ink: { 900: '#1c1917', 800: '#292524', 700: '#44403c', 600: '#57534e', 500: '#78716c', 400: '#a8a29e' },
-            cream: { 50: '#fdfaf6', 100: '#f7f1e8', 200: '#efe5d7' },
-            gold: { 400: '#c8a24a', 500: '#b08a35', 600: '#8f6e26' },
+            ink: { 900: '#172A2B', 800: '#203435', 700: '#31474a', 600: '#4a5c5e', 500: '#788687', 400: '#9aa5a4' },
+            cream: { 50: '#F7F9F8', 100: '#eef3f1', 200: '#E7ECEB' },
+            gold: { 300: '#4fb3ad', 400: '#20A39E', 500: '#167D83', 600: '#116158' },
           },
         },
       },
@@ -50,10 +50,10 @@
       from { opacity: 0; transform: translate(-50%, calc(-50% + 28px)) scale(.985); }
       to { opacity: 1; transform: translate(-50%, -50%); }
     }
-    .skel { position: relative; overflow: hidden; background: #efe5d7; }
+    .skel { position: relative; overflow: hidden; background: #e7ebeb; }
     .skel::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent); animation: shimmer 1.4s infinite; }
     @keyframes shimmer { 100% { transform: translateX(100%); } }
-    .leaf-divider::before, .leaf-divider::after { content: ''; display: inline-block; width: 28px; height: 1px; background: #c8a24a; vertical-align: middle; }
+    .leaf-divider::before, .leaf-divider::after { content: ''; display: inline-block; width: 28px; height: 1px; background: #20A39E; vertical-align: middle; }
   </style>
 </head>
 <body class="min-h-full bg-cream-50 font-sans text-ink-800 antialiased">
@@ -64,19 +64,19 @@
       {% if restaurant.logo %}
         <img src="{{ restaurant.logo.url }}" alt="" aria-hidden="true" class="h-full w-full object-cover" style="filter: blur(28px) brightness(.5) saturate(1.1); transform: scale(1.15);">
       {% endif %}
-      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgb(12 10 9 / .45) 0%, rgb(12 10 9 / .55) 45%, #fdfaf6 100%);"></div>
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgb(23 42 43 / .45) 0%, rgb(23 42 43 / .55) 45%, #F7F9F8 100%);"></div>
     </div>
 
     <div class="relative mx-auto max-w-2xl px-5 pb-10 pt-16 text-center">
       <div class="rise">
         {% if restaurant.logo %}
-        <img src="{{ restaurant.logo.url }}" alt="{{ restaurant.name }}" class="mx-auto h-24 w-24 rounded-3xl object-cover shadow-xl ring-1 ring-white/40">
+        <img src="{{ restaurant.logo.url }}" alt="{{ r_name }}" class="mx-auto h-24 w-24 rounded-3xl object-cover shadow-xl ring-1 ring-white/40">
         {% else %}
-        <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-3xl bg-white/10 text-4xl font-semibold text-white shadow-xl ring-1 ring-white/30 backdrop-blur-md" style="font-family: Fraunces, serif;">{{ restaurant.name|slice:":1"|upper }}</div>
+        <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-3xl bg-white/10 text-4xl font-semibold text-white shadow-xl ring-1 ring-white/30 backdrop-blur-md" style="font-family: Fraunces, serif;">{{ r_name|slice:":1"|upper }}</div>
         {% endif %}
       </div>
 
-      <h1 class="rise rise-1 mt-5 text-4xl leading-tight text-white" style="font-family: Fraunces, serif; font-weight: 500; text-shadow: 0 2px 24px rgb(0 0 0 / .35);">{{ restaurant.name }}</h1>
+      <h1 class="rise rise-1 mt-5 text-4xl leading-tight text-white" style="font-family: Fraunces, serif; font-weight: 500; text-shadow: 0 2px 24px rgb(0 0 0 / .35);">{{ r_name }}</h1>
 
       {% if restaurant.description %}
       <p class="rise rise-2 mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-white/85" style="text-shadow: 0 1px 12px rgb(0 0 0 / .3);">{{ restaurant.description }}</p>
@@ -141,25 +141,26 @@
       {% endif %}
 
   <!-- ===== Sticky category navigation ===== -->
-  <nav id="catnav" class="sticky top-0 z-30 border-b border-cream-200 bg-cream-50/95 shadow-[0_1px_2px_rgb(28_25_23_/.05)] backdrop-blur-md">
-    <div class="mx-auto flex max-w-2xl items-center px-4">
-      <div id="catscroll" class="no-scrollbar flex flex-1 gap-2 overflow-x-auto py-3">
-        {% if categories %}
-        <button data-cat="all" class="cat-btn flex-shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 {% if not active_category %}bg-ink-900 text-cream-50 shadow-sm{% else %}bg-cream-100 text-ink-600 hover:bg-cream-200{% endif %}">{% trans "All" %}</button>
-        {% for category in categories %}
-        <button data-cat="{{ category.pk }}" class="cat-btn flex-shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 {% if active_category == category.pk|stringformat:'s' %}bg-ink-900 text-cream-50 shadow-sm{% else %}bg-cream-100 text-ink-600 hover:bg-cream-200{% endif %}">{{ category.display_name }}</button>
-        {% endfor %}
-        {% endif %}
+  <nav id="catnav" class="sticky top-0 z-30 border-b border-cream-200 bg-cream-50/95 shadow-[0_1px_2px_rgb(23_42_43_/.05)] backdrop-blur-md">
+    <div class="mx-auto max-w-2xl px-4">
+      <div class="flex items-center gap-2 pt-3">
+        <div class="relative flex-1">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="menuSearch" type="search" placeholder="{% trans 'Search dishes…' %}" class="w-full rounded-full border border-cream-200 bg-white py-2.5 pl-10 pr-4 text-sm text-ink-800 placeholder-ink-400 outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20">
+        </div>
+        <div class="flex-shrink-0 text-ink-800" style="color:#172A2B;">
+          {% include "site/partials/lang_switcher.html" %}
+        </div>
       </div>
-      <div class="ml-2 flex flex-shrink-0 items-center gap-0.5 rounded-full bg-cream-100 p-1 text-[11px] font-bold">
-        {% for lang_code, label in LANGUAGES %}
-        <form method="post" action="{% url 'site:set_language' %}" class="inline">
-          {% csrf_token %}
-          <input type="hidden" name="language" value="{{ lang_code }}">
-          <input type="hidden" name="next" value="{{ request.get_full_path }}">
-          <button type="submit" class="rounded-full px-2 py-0.5 uppercase tracking-wide transition {% if LANGUAGE_CODE == lang_code %}bg-ink-900 text-cream-50{% else %}text-ink-400 hover:text-ink-800{% endif %}">{{ lang_code }}</button>
-        </form>
-        {% endfor %}
+      <div class="flex items-center">
+        <div id="catscroll" class="no-scrollbar flex flex-1 gap-2 overflow-x-auto py-3">
+          {% if categories %}
+          <button data-cat="all" class="cat-btn flex-shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 {% if not active_category %}bg-ink-900 text-cream-50 shadow-sm{% else %}bg-cream-100 text-ink-600 hover:bg-cream-200{% endif %}">{% trans "All" %}</button>
+          {% for category in categories %}
+          <button data-cat="{{ category.pk }}" class="cat-btn flex-shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 {% if active_category == category.pk|stringformat:'s' %}bg-ink-900 text-cream-50 shadow-sm{% else %}bg-cream-100 text-ink-600 hover:bg-cream-200{% endif %}">{{ category.display_name }}</button>
+          {% endfor %}
+          {% endif %}
+        </div>
       </div>
     </div>
   </nav>
@@ -204,11 +205,16 @@
         <p class="mt-2 max-w-xs text-sm leading-relaxed text-ink-500">{% trans "The kitchen is putting the finishing touches on this menu. Please check back shortly." %}</p>
       </div>
     {% endif %}
+    <!-- Search no-results state -->
+    <div id="noResults" class="hidden flex-col items-center px-6 py-16 text-center">
+      <svg class="h-12 w-12 text-cream-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <p class="mt-4 text-sm text-ink-500">{% trans "No dishes match your search." %}</p>
+    </div>
   </main>
 
   <!-- ===== Footer ===== -->
   <footer class="border-t border-cream-200 bg-white/60 py-8 text-center">
-    <p class="text-sm text-ink-900" style="font-family: Fraunces, serif;">{{ restaurant.name }}</p>
+    <p class="text-sm text-ink-900" style="font-family: Fraunces, serif;">{{ r_name }}</p>
     {% if restaurant.phone %}<p class="mt-1 text-xs text-ink-400">{{ restaurant.phone }}</p>{% endif %}
     <p class="mt-3 text-[10px] uppercase tracking-[0.2em] text-ink-400">{% trans "Digital Menu" %}</p>
   </footer>
@@ -317,6 +323,29 @@
       });
       document.getElementById('dishClose').addEventListener('click', function () { modal.close(); });
       modal.addEventListener('click', function (e) { var r = modal.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close(); });
+
+      // Live search across dish cards
+      var search = document.getElementById('menuSearch');
+      if (search) {
+        var cards = Array.prototype.slice.call(document.querySelectorAll('[data-dish]'));
+        var noResults = document.getElementById('noResults');
+        search.addEventListener('input', function () {
+          var q = search.value.trim().toLowerCase();
+          var visible = 0;
+          cards.forEach(function (card) {
+            var d = card.dataset.dish.toLowerCase();
+            var catSection = card.closest('.cat-section');
+            var match = !q || d.indexOf(q) !== -1;
+            card.classList.toggle('hidden', !match);
+            if (match) visible++;
+          });
+          sections.forEach(function (sec) {
+            var any = sec.querySelectorAll('[data-dish]:not(.hidden)').length > 0;
+            sec.classList.toggle('hidden', q && !any);
+          });
+          if (noResults) noResults.classList.toggle('hidden', visible > 0);
+        });
+      }
     })();
   </script>
 </body>

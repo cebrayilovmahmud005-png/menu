@@ -90,12 +90,15 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "az"
+from django.utils.translation import gettext_lazy as _
+
 LANGUAGES = [
-    ("az", "Azərbaycan"),
-    ("en", "English"),
-    ("ru", "Русский"),
+    ("az", _("Azərbaycan")),
+    ("en", _("English")),
+    ("ru", _("Русский")),
 ]
+LANGUAGE_COOKIE_NAME = "menuflow_lang"
 LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = "UTC"
 USE_I18N = True

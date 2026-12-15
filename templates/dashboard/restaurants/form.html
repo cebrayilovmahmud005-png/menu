@@ -1,4 +1,5 @@
 {% extends "dashboard/admin_nav.html" %}
+{% load i18n %}
 {% block title %}{{ title }} — Super Admin{% endblock %}
 {% block page_title %}{{ title }}{% endblock %}
 {% block content %}
@@ -18,8 +19,8 @@
       </div>
       {% endfor %}
       <div class="flex gap-3 border-t border-slate-200 pt-5">
-        <button type="submit" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition">Save</button>
-        <a href="{% url 'dashboard:restaurant_list' %}" class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">Cancel</a>
+        <button type="submit" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Save" %}</button>
+        <a href="{% url 'dashboard:restaurant_list' %}" class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">{% trans "Cancel" %}</a>
       </div>
     </form>
   </div>

@@ -1,8 +1,9 @@
 {% extends "dashboard/admin_nav.html" %}
+{% load i18n %}
 {% block title %}Restaurants — Super Admin{% endblock %}
 {% block page_title %}Restaurants{% endblock %}
 {% block header_actions %}
-<a href="{% url 'dashboard:restaurant_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">+ Add Restaurant</a>
+<a href="{% url 'dashboard:restaurant_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">+ {% trans "Add Restaurant" %}</a>
 {% endblock %}
 {% block content %}
 <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -10,8 +11,8 @@
     <input type="text" name="q" value="{{ search }}" placeholder="Search by name, slug or email..." class="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100">
     <select name="status" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
       <option value="">All statuses</option>
-      <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
-      <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option>
+      <option value="active" {% if status == 'active' %}selected{% endif %}>{% trans "Active" %}</option>
+      <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>{% trans "Inactive" %}</option>
     </select>
     <select name="payment" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
       <option value="">All payment states</option>
@@ -32,8 +33,8 @@
           <th class="px-6 py-3 font-medium">Owner</th>
           <th class="px-6 py-3 font-medium">Menu items</th>
           <th class="px-6 py-3 font-medium">Payment</th>
-          <th class="px-6 py-3 font-medium">Status</th>
-          <th class="px-6 py-3 font-medium text-right">Actions</th>
+          <th class="px-6 py-3 font-medium">{% trans "Status" %}</th>
+          <th class="px-6 py-3 font-medium text-right">{% trans "Actions" %}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
@@ -54,10 +55,10 @@
             <span class="rounded-full px-2.5 py-0.5 text-xs font-medium {% if restaurant.payment_status == 'paid' %}bg-emerald-50 text-emerald-700{% elif restaurant.payment_status == 'unpaid' %}bg-amber-50 text-amber-700{% else %}bg-rose-50 text-rose-700{% endif %}">{{ restaurant.get_payment_status_display }}</span>
           </td>
           <td class="px-6 py-4">
-            {% if restaurant.is_active %}<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">Active</span>{% else %}<span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">Inactive</span>{% endif %}
+            {% if restaurant.is_active %}<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">{% trans "Active" %}</span>{% else %}<span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">{% trans "Inactive" %}</span>{% endif %}
           </td>
           <td class="px-6 py-4 text-right">
-            <a href="{% url 'dashboard:restaurant_edit' restaurant.pk %}" class="text-sm font-medium text-brand-600 hover:text-brand-700">Edit</a>
+            <a href="{% url 'dashboard:restaurant_edit' restaurant.pk %}" class="text-sm font-medium text-brand-600 hover:text-brand-700">{% trans "Edit" %}</a>
           </td>
         </tr>
         {% endfor %}

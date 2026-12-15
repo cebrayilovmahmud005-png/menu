@@ -113,6 +113,8 @@ class Restaurant(LocalizedModelMixin, models.Model):
     ]
 
     name = models.CharField(max_length=200)
+    name_az = models.CharField(max_length=200, blank=True)
+    name_ru = models.CharField(max_length=200, blank=True)
     slug = models.SlugField(max_length=220, unique=True, blank=True)
     logo = models.ImageField(upload_to="restaurant_logos/", blank=True, null=True)
     description = models.TextField(blank=True)

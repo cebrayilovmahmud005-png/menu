@@ -20,12 +20,15 @@ class RestaurantForm(forms.ModelForm):
     class Meta:
         model = Restaurant
         fields = [
-            "name", "slug", "logo", "description", "address",
+            "name", "name_az", "name_ru", "slug", "logo", "description",
+            "description_az", "description_ru", "address",
             "phone", "email", "is_active", "payment_status",
             "subscription_start", "subscription_end"
         ]
         widgets = {
             "description": forms.Textarea(attrs={"rows": 3}),
+            "description_az": forms.Textarea(attrs={"rows": 2}),
+            "description_ru": forms.Textarea(attrs={"rows": 2}),
             "address": forms.Textarea(attrs={"rows": 2}),
         }
 
@@ -47,11 +50,14 @@ class RestaurantOwnerForm(forms.ModelForm):
     class Meta:
         model = Restaurant
         fields = [
-            "name", "slug", "logo", "description",
+            "name", "name_az", "name_ru", "slug", "logo", "description",
+            "description_az", "description_ru",
             "address", "phone", "email"
         ]
         widgets = {
             "description": forms.Textarea(attrs={"rows": 3}),
+            "description_az": forms.Textarea(attrs={"rows": 2}),
+            "description_ru": forms.Textarea(attrs={"rows": 2}),
             "address": forms.Textarea(attrs={"rows": 2}),
         }
 
@@ -167,7 +173,7 @@ class OwnerFormWithUsername(OwnerForm):
 class CategoryForm(forms.ModelForm):
     class Meta:
         model = Category
-        fields = ["name", "is_active"]
+        fields = ["name", "name_az", "name_ru", "is_active"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -183,11 +189,14 @@ class MenuItemForm(forms.ModelForm):
     class Meta:
         model = MenuItem
         fields = [
-            "name", "description", "price",
+            "name", "name_az", "name_ru", "description",
+            "description_az", "description_ru", "price",
             "category", "image", "is_available"
         ]
         widgets = {
-            "description": forms.Textarea(attrs={"rows": 3})
+            "description": forms.Textarea(attrs={"rows": 3}),
+            "description_az": forms.Textarea(attrs={"rows": 2}),
+            "description_ru": forms.Textarea(attrs={"rows": 2}),
         }
 
     def __init__(self, *args, **kwargs):

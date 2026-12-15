@@ -1,0 +1,11 @@
+{% load i18n %}
+<div class="flex items-center rounded-full border border-current/20 px-1 py-0.5 text-xs font-semibold" role="group" aria-label="Language">
+  {% for lang_code, label in LANGUAGES %}
+  <form method="post" action="{% url 'site:set_language' %}" class="inline">
+    {% csrf_token %}
+    <input type="hidden" name="language" value="{{ lang_code }}">
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button type="submit" class="rounded-full px-2 py-1 uppercase tracking-wide transition {% if LANGUAGE_CODE == lang_code %}bg-gold-400/20 text-gold-600{% if LANGUAGE_CODE != 'en' %} dark:text-gold-400{% endif %}{% else %}opacity-70 hover:opacity-100{% endif %}">{{ lang_code }}</button>
+  </form>
+  {% endfor %}
+</div>

@@ -1,0 +1,156 @@
+# AZERBAIJANI TRANSLATIONS — edit the msgstr lines below yourself.
+# After editing, Django uses this file directly (no compilation required
+# if you keep the .po file; restart the server to see changes).
+msgid ""
+msgstr ""
+"Project-Id-Version: QR Menu SaaS\n"
+"Language: az\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# ---- Navigation / general ----
+msgid "Features"
+msgstr ""
+
+msgid "Pricing"
+msgstr ""
+
+msgid "Demo"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Login"
+msgstr ""
+
+msgid "Get Started"
+msgstr ""
+
+msgid "Live Demo"
+msgstr ""
+
+msgid "Send Message"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "Categories"
+msgstr ""
+
+msgid "Product Details"
+msgstr ""
+
+msgid "Opening Hours"
+msgstr ""
+
+msgid "Popular"
+msgstr ""
+
+# ---- Hero ----
+msgid "Digital menus, served in seconds"
+msgstr ""
+
+msgid "Give your guests a beautiful, multilingual digital menu they open by scanning a single QR code. No apps, no printing, no waiting."
+msgstr ""
+
+# ---- How it works ----
+msgid "How It Works"
+msgstr ""
+
+msgid "Register your restaurant"
+msgstr ""
+
+msgid "Add categories and products"
+msgstr ""
+
+msgid "Customize your digital menu"
+msgstr ""
+
+msgid "Generate and display your QR code"
+msgstr ""
+
+# ---- Pricing ----
+msgid "Simple, transparent pricing"
+msgstr ""
+
+msgid "Choose a plan and our team will contact you to arrange everything personally."
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Yearly"
+msgstr ""
+
+msgid "Recommended"
+msgstr ""
+
+msgid "Select Plan"
+msgstr ""
+
+msgid "per month"
+msgstr ""
+
+msgid "per year"
+msgstr ""
+
+# ---- Forms ----
+msgid "Full name"
+msgstr ""
+
+msgid "Restaurant name"
+msgstr ""
+
+msgid "Phone number"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Selected plan"
+msgstr ""
+
+msgid "Billing preference"
+msgstr ""
+
+msgid "Additional message"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Request this plan"
+msgstr ""
+
+# ---- Success ----
+msgid "Thank you for your interest! Our team will contact you shortly."
+msgstr ""
+
+# ---- Restaurant menu ----
+msgid "Show on Map"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Price"
+msgstr ""
+
+msgid "Digital Menu"
+msgstr ""
+
+msgid "Menu coming soon"
+msgstr ""
+
+msgid "The kitchen is putting the finishing touches on this menu. Please check back shortly."
+msgstr ""
+
+msgid "No items available in this category. Please check back soon."
+msgstr ""

@@ -1,0 +1,8 @@
+# ENGLISH (BASE) TRANSLATIONS — msgstr values are filled in automatically
+# by editing tools; this file documents the master string list. The template
+# source strings ARE the English text, so no separate translation is needed.
+msgid ""
+msgstr ""
+"Project-Id-Version: QR Menu SaaS\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"

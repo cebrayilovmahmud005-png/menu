@@ -8,8 +8,8 @@
   <div class="glow pointer-events-none absolute inset-0"></div>
   <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
     <p class="rise text-xs font-semibold uppercase tracking-[0.25em] text-gold-600">{% trans "Demo" %}</p>
-    <h1 class="rise rise-1 mt-3 text-5xl text-ink-900" style="font-family: Fraunces, serif; font-weight: 500;">Experience the real thing</h1>
-    <p class="rise rise-2 mx-auto mt-5 max-w-xl text-lg text-ink-500">This is a live demo restaurant, rendered by the exact same system your guests will use. Browse, tap a dish, switch languages.</p>
+    <h1 class="rise rise-1 mt-3 text-5xl text-ink-900" style="font-family: Fraunces, serif; font-weight: 500;">{% trans "Experience the real thing" %}</h1>
+    <p class="rise rise-2 mx-auto mt-5 max-w-xl text-lg text-ink-500">{% trans "This is a live demo restaurant, rendered by the exact same system your guests will use. Browse, tap a dish, switch languages." %}</p>
     <div class="rise rise-3 mt-10">
       <a href="{% url 'menus:public_menu' 'demo-bistro' %}" class="btn-gold inline-flex items-center gap-2.5 rounded-full px-9 py-4 text-sm font-semibold text-white shadow-xl shadow-gold-400/20 transition">
         {% trans "Live Demo" %}

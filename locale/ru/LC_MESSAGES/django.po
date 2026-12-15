@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: QR Menu SaaS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:14+0000\n"
+"POT-Creation-Date: 2026-12-15 11:19+0000\n"
 "Language: ru\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -96,8 +96,16 @@ msgid "Restaurant '%(name)s' created."
 msgstr "Ресторан '%(name)s' создан."
 
 #: dashboard/views.py:79
+#, fuzzy
+#| msgid "Restaurants"
+msgid "Create Restaurant"
+msgstr "Рестораны"
 
 #: dashboard/views.py:103
+#, fuzzy
+#| msgid "Restaurant settings saved."
+msgid "Restaurant updated."
+msgstr "Настройки ресторана сохранены."
 
 #: dashboard/views.py:114
 #, python-format
@@ -210,16 +218,14 @@ msgstr "Активен"
 msgid "Inactive"
 msgstr "Неактивен"
 
-#: templates/dashboard/home.html:46 templates/dashboard/owners/list.html:56
+#: templates/dashboard/home.html:46
 #: templates/dashboard/restaurants/detail.html:97
-#: templates/owner/categories/list.html:37
 msgid "Create"
 msgstr "Создать"
 
 #: templates/dashboard/owners/form.html:23
 #: templates/dashboard/restaurants/form.html:22
 #: templates/owner/categories/form.html:18 templates/owner/items/form.html:19
-#: templates/owner/settings.html:23
 msgid "Save"
 msgstr "Сохранить"
 
@@ -231,11 +237,62 @@ msgid "Cancel"
 msgstr "Отмена"
 
 #: templates/dashboard/owners/list.html:4
+msgid "Restaurant Owners"
+msgstr "Владельцы ресторанов"
+
+#: templates/dashboard/owners/list.html:6
+#: templates/dashboard/owners/list.html:56
+#, fuzzy
+#| msgid "Owner"
+msgid "Add Owner"
+msgstr "Владелец"
+
+#: templates/dashboard/owners/list.html:11
+#, fuzzy
+#| msgid "Search by name, slug or email…"
+msgid "Search by username, email or restaurant…"
+msgstr "Поиск по названию, слагу или эл. почте…"
+
+#: templates/dashboard/owners/list.html:13
+#, fuzzy
+#| msgid "Owners"
+msgid "All owners"
+msgstr "Владельцы"
+
+#: templates/dashboard/owners/list.html:17
+#: templates/dashboard/restaurants/list.html:23
+#: templates/owner/items/list.html:23
+msgid "Filter"
+msgstr "Фильтр"
+
+#: templates/dashboard/owners/list.html:18
+#: templates/dashboard/restaurants/list.html:24
+#: templates/owner/items/list.html:24
+msgid "Reset"
+msgstr "Сбросить"
+
+#: templates/dashboard/owners/list.html:26
+#: templates/dashboard/restaurants/list.html:33
+msgid "Owner"
+msgstr "Владелец"
+
+#: templates/dashboard/owners/list.html:27
+#: templates/dashboard/restaurants/list.html:32
+#, fuzzy
+#| msgid "Restaurants"
+msgid "Restaurant"
+msgstr "Рестораны"
 
 #: templates/dashboard/owners/list.html:28
 #: templates/dashboard/restaurants/list.html:36
 msgid "Status"
 msgstr "Статус"
+
+#: templates/dashboard/owners/list.html:29
+#, fuzzy
+#| msgid "Create"
+msgid "Created"
+msgstr "Создать"
 
 #: templates/dashboard/owners/list.html:30
 #: templates/dashboard/restaurants/list.html:37
@@ -249,6 +306,10 @@ msgstr "Действия"
 #: templates/owner/categories/list.html:27 templates/owner/items/list.html:62
 msgid "Edit"
 msgstr "Редактировать"
+
+#: templates/dashboard/owners/list.html:55
+msgid "No owners found."
+msgstr "Владельцы не найдены."
 
 #: templates/dashboard/restaurants/detail.html:25
 #: templates/owner/dashboard.html:71
@@ -295,20 +356,6 @@ msgstr "Все статусы"
 msgid "All payment states"
 msgstr "Недопустимый статус оплаты."
 
-#: templates/dashboard/restaurants/list.html:23
-msgid "Filter"
-msgstr "Фильтр"
-
-#: templates/dashboard/restaurants/list.html:24
-msgid "Reset"
-msgstr "Сбросить"
-
-#: templates/dashboard/restaurants/list.html:32
-
-#: templates/dashboard/restaurants/list.html:33
-msgid "Owner"
-msgstr "Владелец"
-
 #: templates/dashboard/restaurants/list.html:34
 msgid "Menu items"
 msgstr "Позиции меню"
@@ -330,15 +377,39 @@ msgid "Super Admin"
 msgstr "в месяц"
 
 #: templates/dashboard/shell.html:20
+#, fuzzy
+#| msgid "Restaurant Owners"
+msgid "Restaurant Owner"
+msgstr "Владельцы ресторанов"
 
 #: templates/dashboard/shell.html:22
 msgid "Sign out"
 msgstr "Выйти"
 
-#: templates/owner/categories/list.html:6 templates/owner/dashboard.html:25
-#: templates/owner/items/list.html:33
-msgid "Category"
+#: templates/owner/categories/list.html:6
+#: templates/owner/categories/list.html:37
+#, fuzzy
+#| msgid "Category"
+msgid "Add Category"
 msgstr "Категория"
+
+#: templates/owner/categories/list.html:28
+#, fuzzy
+#| msgid "Inactive"
+msgid "Deactivate"
+msgstr "Неактивен"
+
+#: templates/owner/categories/list.html:28
+#, fuzzy
+#| msgid "Active"
+msgid "Activate"
+msgstr "Активен"
+
+#: templates/owner/categories/list.html:36
+#, fuzzy
+#| msgid "Categories"
+msgid "No categories yet."
+msgstr "Категории"
 
 #: templates/owner/dashboard.html:16 templates/owner/dashboard.html:47
 #: templates/owner/items/list.html:20 templates/owner/items/list.html:58
@@ -354,8 +425,11 @@ msgstr "Недоступно"
 msgid "Quick actions"
 msgstr "Быстрые действия"
 
-#: templates/owner/dashboard.html:26 templates/owner/items/list.html:6
-#: templates/owner/items/list.html:32
+#: templates/owner/dashboard.html:25 templates/owner/items/list.html:33
+msgid "Category"
+msgstr "Категория"
+
+#: templates/owner/dashboard.html:26 templates/owner/items/list.html:32
 msgid "Product"
 msgstr "Блюдо"
 
@@ -364,6 +438,28 @@ msgstr "Блюдо"
 msgid "QR Code"
 msgstr "QR-код"
 
+#: templates/owner/items/list.html:6 templates/owner/items/list.html:75
+#, fuzzy
+#| msgid "Product"
+msgid "Add Product"
+msgstr "Блюдо"
+
+#: templates/owner/items/list.html:11
+#, fuzzy
+#| msgid "Search dishes…"
+msgid "Search products…"
+msgstr "Поиск блюд…"
+
+#: templates/owner/items/list.html:13
+#, fuzzy
+#| msgid "Categories"
+msgid "All categories"
+msgstr "Категории"
+
+#: templates/owner/items/list.html:19 templates/public/menu.html:158
+msgid "All"
+msgstr "Все"
+
 #: templates/owner/items/list.html:34 templates/public/menu.html:235
 msgid "Price"
 msgstr "Цена"
@@ -371,6 +467,24 @@ msgstr "Цена"
 #: templates/owner/items/list.html:35
 msgid "Availability"
 msgstr "Доступность"
+
+#: templates/owner/items/list.html:63
+#, fuzzy
+#| msgid "Unavailable"
+msgid "Mark unavailable"
+msgstr "Недоступно"
+
+#: templates/owner/items/list.html:63
+#, fuzzy
+#| msgid "Unavailable"
+msgid "Mark available"
+msgstr "Недоступно"
+
+#: templates/owner/items/list.html:74
+#, fuzzy
+#| msgid "No dishes match your search."
+msgid "No products match your filters."
+msgstr "По вашему запросу ничего не найдено."
 
 #: templates/owner/owner_nav.html:10 templates/owner/settings.html:4
 #, fuzzy
@@ -381,6 +495,40 @@ msgstr "Настройки ресторана сохранены."
 #: templates/owner/owner_nav.html:27
 msgid "View Public Menu"
 msgstr "Открыть меню"
+
+#: templates/owner/qr.html:8
+msgid "Your public menu QR code"
+msgstr "QR-код вашего меню"
+
+#: templates/owner/qr.html:9
+msgid "Customers scan this code to open your menu."
+msgstr "Гости сканируют этот код, чтобы открыть меню."
+
+#: templates/owner/qr.html:14
+#, fuzzy
+#| msgid "View Public Menu"
+msgid "Public menu URL"
+msgstr "Открыть меню"
+
+#: templates/owner/qr.html:18
+msgid "Download PNG"
+msgstr "Скачать PNG"
+
+#: templates/owner/qr.html:19
+msgid "Preview menu"
+msgstr "Открыть меню"
+
+#: templates/owner/qr.html:21
+msgid "Print this QR code and place it on tables, receipts or flyers."
+msgstr "Распечатайте QR-код и разместите на столах, чеках или листовках."
+
+#: templates/owner/settings.html:8
+msgid "Your restaurant is inactive. Activation is managed by the platform administrator."
+msgstr "Ваш ресторан неактивен. Активацией управляет администратор платформы."
+
+#: templates/owner/settings.html:23
+msgid "Save settings"
+msgstr "Сохранить настройки"
 
 #: templates/public/menu.html:110
 msgid "Opening Hours"
@@ -393,10 +541,6 @@ msgstr "Показать на карте"
 #: templates/public/menu.html:149
 msgid "Search dishes…"
 msgstr "Поиск блюд…"
-
-#: templates/public/menu.html:158
-msgid "All"
-msgstr "Все"
 
 #: templates/public/menu.html:204
 msgid "Menu coming soon"
@@ -524,6 +668,14 @@ msgstr "Спасибо за ваш интерес!"
 msgid "Thank you for your interest! Our team will contact you shortly."
 msgstr "Спасибо за ваш интерес! Наша команда скоро свяжется с вами."
 
+#: templates/site/demo.html:11
+msgid "Experience the real thing"
+msgstr "Оцените всё вживую"
+
+#: templates/site/demo.html:12
+msgid "This is a live demo restaurant, rendered by the exact same system your guests will use. Browse, tap a dish, switch languages."
+msgstr "Это живое демо ресторана, работающее на той же системе, что будет у ваших гостей. Листайте, открывайте блюда, меняйте язык."
+
 #: templates/site/demo.html:15 templates/site/home.html:18
 #: templates/site/home.html:146
 msgid "Live Demo"
@@ -540,6 +692,16 @@ msgstr "Подарите гостям красивое многоязычное 
 #: templates/site/home.html:36
 msgid "Popular"
 msgstr "Популярное"
+
+#: templates/site/home.html:78
+#, fuzzy
+#| msgid "Register your restaurant"
+msgid "Everything your restaurant needs"
+msgstr "Зарегистрируйте ресторан"
+
+#: templates/site/home.html:102
+msgid "Live in four simple steps"
+msgstr "Запуск в четыре простых шага"
 
 #: templates/site/home.html:109
 msgid "Register your restaurant"
@@ -564,6 +726,22 @@ msgstr "Простые и прозрачные тарифы"
 #: templates/site/home.html:126 templates/site/pricing.html:13
 msgid "Choose a plan and our team will contact you to arrange everything personally."
 msgstr "Выберите тариф, и наша команда свяжется с вами, чтобы лично всё организовать."
+
+#: templates/site/home.html:141
+msgid "See a real menu in action"
+msgstr "Посмотрите живое меню в действии"
+
+#: templates/site/home.html:142
+msgid "Open the live demo restaurant exactly as your guests will see it after scanning your QR code."
+msgstr "Откройте демо-ресторан именно так, как его увидят гости после сканирования вашего QR-кода."
+
+#: templates/site/home.html:158
+msgid "Questions, answered"
+msgstr "Вопросы и ответы"
+
+#: templates/site/home.html:181
+msgid "Tell us about your restaurant and we'll get back to you within one business day."
+msgstr "Расскажите о своём ресторане — мы ответим в течение одного рабочего дня."
 
 #: templates/site/partials/contact_form.html:12
 msgid "Send Message"
@@ -608,7 +786,3 @@ msgstr "Месячный"
 #: templates/site/request_plan.html:38
 msgid "Request this plan"
 msgstr "Запросить этот тариф"
-
-#: templates/dashboard/owners/list.html:4
-msgid "Restaurant Owners"
-msgstr "Владельцы ресторанов"

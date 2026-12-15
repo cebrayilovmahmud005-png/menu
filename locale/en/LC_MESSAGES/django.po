@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: QR Menu SaaS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:14+0000\n"
+"POT-Creation-Date: 2026-12-15 11:19+0000\n"
 "Language: en\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -202,16 +202,14 @@ msgstr ""
 msgid "Inactive"
 msgstr ""
 
-#: templates/dashboard/home.html:46 templates/dashboard/owners/list.html:56
+#: templates/dashboard/home.html:46
 #: templates/dashboard/restaurants/detail.html:97
-#: templates/owner/categories/list.html:37
 msgid "Create"
 msgstr ""
 
 #: templates/dashboard/owners/form.html:23
 #: templates/dashboard/restaurants/form.html:22
 #: templates/owner/categories/form.html:18 templates/owner/items/form.html:19
-#: templates/owner/settings.html:23
 msgid "Save"
 msgstr ""
 
@@ -226,9 +224,48 @@ msgstr ""
 msgid "Restaurant Owners"
 msgstr ""
 
+#: templates/dashboard/owners/list.html:6
+#: templates/dashboard/owners/list.html:56
+msgid "Add Owner"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:11
+msgid "Search by username, email or restaurant…"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:13
+msgid "All owners"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:17
+#: templates/dashboard/restaurants/list.html:23
+#: templates/owner/items/list.html:23
+msgid "Filter"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:18
+#: templates/dashboard/restaurants/list.html:24
+#: templates/owner/items/list.html:24
+msgid "Reset"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:26
+#: templates/dashboard/restaurants/list.html:33
+msgid "Owner"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:27
+#: templates/dashboard/restaurants/list.html:32
+msgid "Restaurant"
+msgstr ""
+
 #: templates/dashboard/owners/list.html:28
 #: templates/dashboard/restaurants/list.html:36
 msgid "Status"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:29
+msgid "Created"
 msgstr ""
 
 #: templates/dashboard/owners/list.html:30
@@ -242,6 +279,10 @@ msgstr ""
 #: templates/dashboard/restaurants/list.html:61
 #: templates/owner/categories/list.html:27 templates/owner/items/list.html:62
 msgid "Edit"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:55
+msgid "No owners found."
 msgstr ""
 
 #: templates/dashboard/restaurants/detail.html:25
@@ -287,22 +328,6 @@ msgstr ""
 msgid "All payment states"
 msgstr ""
 
-#: templates/dashboard/restaurants/list.html:23
-msgid "Filter"
-msgstr ""
-
-#: templates/dashboard/restaurants/list.html:24
-msgid "Reset"
-msgstr ""
-
-#: templates/dashboard/restaurants/list.html:32
-msgid "Restaurant"
-msgstr ""
-
-#: templates/dashboard/restaurants/list.html:33
-msgid "Owner"
-msgstr ""
-
 #: templates/dashboard/restaurants/list.html:34
 msgid "Menu items"
 msgstr ""
@@ -327,9 +352,21 @@ msgstr ""
 msgid "Sign out"
 msgstr ""
 
-#: templates/owner/categories/list.html:6 templates/owner/dashboard.html:25
-#: templates/owner/items/list.html:33
-msgid "Category"
+#: templates/owner/categories/list.html:6
+#: templates/owner/categories/list.html:37
+msgid "Add Category"
+msgstr ""
+
+#: templates/owner/categories/list.html:28
+msgid "Deactivate"
+msgstr ""
+
+#: templates/owner/categories/list.html:28
+msgid "Activate"
+msgstr ""
+
+#: templates/owner/categories/list.html:36
+msgid "No categories yet."
 msgstr ""
 
 #: templates/owner/dashboard.html:16 templates/owner/dashboard.html:47
@@ -346,14 +383,33 @@ msgstr ""
 msgid "Quick actions"
 msgstr ""
 
-#: templates/owner/dashboard.html:26 templates/owner/items/list.html:6
-#: templates/owner/items/list.html:32
+#: templates/owner/dashboard.html:25 templates/owner/items/list.html:33
+msgid "Category"
+msgstr ""
+
+#: templates/owner/dashboard.html:26 templates/owner/items/list.html:32
 msgid "Product"
 msgstr ""
 
 #: templates/owner/dashboard.html:27 templates/owner/owner_nav.html:22
 #: templates/owner/qr.html:4
 msgid "QR Code"
+msgstr ""
+
+#: templates/owner/items/list.html:6 templates/owner/items/list.html:75
+msgid "Add Product"
+msgstr ""
+
+#: templates/owner/items/list.html:11
+msgid "Search products…"
+msgstr ""
+
+#: templates/owner/items/list.html:13
+msgid "All categories"
+msgstr ""
+
+#: templates/owner/items/list.html:19 templates/public/menu.html:158
+msgid "All"
 msgstr ""
 
 #: templates/owner/items/list.html:34 templates/public/menu.html:235
@@ -364,12 +420,56 @@ msgstr ""
 msgid "Availability"
 msgstr ""
 
+#: templates/owner/items/list.html:63
+msgid "Mark unavailable"
+msgstr ""
+
+#: templates/owner/items/list.html:63
+msgid "Mark available"
+msgstr ""
+
+#: templates/owner/items/list.html:74
+msgid "No products match your filters."
+msgstr ""
+
 #: templates/owner/owner_nav.html:10 templates/owner/settings.html:4
 msgid "Restaurant Settings"
 msgstr ""
 
 #: templates/owner/owner_nav.html:27
 msgid "View Public Menu"
+msgstr ""
+
+#: templates/owner/qr.html:8
+msgid "Your public menu QR code"
+msgstr ""
+
+#: templates/owner/qr.html:9
+msgid "Customers scan this code to open your menu."
+msgstr ""
+
+#: templates/owner/qr.html:14
+msgid "Public menu URL"
+msgstr ""
+
+#: templates/owner/qr.html:18
+msgid "Download PNG"
+msgstr ""
+
+#: templates/owner/qr.html:19
+msgid "Preview menu"
+msgstr ""
+
+#: templates/owner/qr.html:21
+msgid "Print this QR code and place it on tables, receipts or flyers."
+msgstr ""
+
+#: templates/owner/settings.html:8
+msgid "Your restaurant is inactive. Activation is managed by the platform administrator."
+msgstr ""
+
+#: templates/owner/settings.html:23
+msgid "Save settings"
 msgstr ""
 
 #: templates/public/menu.html:110
@@ -382,10 +482,6 @@ msgstr ""
 
 #: templates/public/menu.html:149
 msgid "Search dishes…"
-msgstr ""
-
-#: templates/public/menu.html:158
-msgid "All"
 msgstr ""
 
 #: templates/public/menu.html:204
@@ -514,6 +610,14 @@ msgstr ""
 msgid "Thank you for your interest! Our team will contact you shortly."
 msgstr ""
 
+#: templates/site/demo.html:11
+msgid "Experience the real thing"
+msgstr ""
+
+#: templates/site/demo.html:12
+msgid "This is a live demo restaurant, rendered by the exact same system your guests will use. Browse, tap a dish, switch languages."
+msgstr ""
+
 #: templates/site/demo.html:15 templates/site/home.html:18
 #: templates/site/home.html:146
 msgid "Live Demo"
@@ -529,6 +633,14 @@ msgstr ""
 
 #: templates/site/home.html:36
 msgid "Popular"
+msgstr ""
+
+#: templates/site/home.html:78
+msgid "Everything your restaurant needs"
+msgstr ""
+
+#: templates/site/home.html:102
+msgid "Live in four simple steps"
 msgstr ""
 
 #: templates/site/home.html:109
@@ -553,6 +665,22 @@ msgstr ""
 
 #: templates/site/home.html:126 templates/site/pricing.html:13
 msgid "Choose a plan and our team will contact you to arrange everything personally."
+msgstr ""
+
+#: templates/site/home.html:141
+msgid "See a real menu in action"
+msgstr ""
+
+#: templates/site/home.html:142
+msgid "Open the live demo restaurant exactly as your guests will see it after scanning your QR code."
+msgstr ""
+
+#: templates/site/home.html:158
+msgid "Questions, answered"
+msgstr ""
+
+#: templates/site/home.html:181
+msgid "Tell us about your restaurant and we'll get back to you within one business day."
 msgstr ""
 
 #: templates/site/partials/contact_form.html:12

@@ -1,7 +1,7 @@
 {% extends "owner/owner_nav.html" %}
 {% load i18n %}
 {% block title %}Dashboard — Owner{% endblock %}
-{% block page_title %}Dashboard{% endblock %}
+{% block page_title %}{% trans "Dashboard" %}{% endblock %}
 {% block content %}
 {% if not restaurant.is_active %}
 <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">

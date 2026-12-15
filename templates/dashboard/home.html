@@ -1,7 +1,7 @@
 {% extends "dashboard/admin_nav.html" %}
 {% load i18n %}
 {% block title %}Dashboard — Super Admin{% endblock %}
-{% block page_title %}Dashboard{% endblock %}
+{% block page_title %}{% trans "Dashboard" %}{% endblock %}
 {% block header_actions %}
 <a href="{% url 'dashboard:restaurant_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">+ {% trans "Add Restaurant" %}</a>
 {% endblock %}

@@ -1,7 +1,7 @@
 {% extends "dashboard/admin_nav.html" %}
 {% load i18n %}
 {% block title %}Owners — Super Admin{% endblock %}
-{% block page_title %}Restaurant Owners{% endblock %}
+{% block page_title %}{% trans "Restaurant Owners" %}{% endblock %}
 {% block header_actions %}
 <a href="{% url 'dashboard:owner_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">+ Add Owner</a>
 {% endblock %}

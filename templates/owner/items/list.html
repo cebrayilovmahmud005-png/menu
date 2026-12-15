@@ -1,7 +1,7 @@
 {% extends "owner/owner_nav.html" %}
 {% load i18n %}
 {% block title %}Products — Owner{% endblock %}
-{% block page_title %}Products{% endblock %}
+{% block page_title %}{% trans "Products" %}{% endblock %}
 {% block header_actions %}
 <a href="{% url 'owner:item_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">+ Add {% trans "Product" %}</a>
 {% endblock %}

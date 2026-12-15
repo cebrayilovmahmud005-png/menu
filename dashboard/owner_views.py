@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 from django.contrib import messages
 from django.contrib.auth import views as auth_views
 from django.db.models import Count, Q
@@ -47,7 +48,7 @@ def owner_restaurant_settings(request):
         obj.subscription_start = restaurant.subscription_start
         obj.subscription_end = restaurant.subscription_end
         obj.save()
-        messages.success(request, "Restaurant settings saved.")
+        messages.success(request, _("Restaurant settings saved."))
         return redirect("owner:settings")
     return render(request, "owner/settings.html", {"form": form, "restaurant": restaurant})
 
@@ -70,7 +71,7 @@ def category_create(request):
         category.restaurant = restaurant
         category.sort_order = restaurant.categories.count() + 1
         category.save()
-        messages.success(request, f"Category '{category.name}' added.")
+        messages.success(request, _("Category '%(name)s' added.") % {"name": category.name})
         return redirect("owner:category_list")
     return render(request, "owner/categories/form.html", {"form": form, "title": "Add Category"})
 
@@ -82,7 +83,7 @@ def category_edit(request, pk):
     form = CategoryForm(request.POST or None, instance=category)
     if request.method == "POST" and form.is_valid():
         form.save()
-        messages.success(request, "Category updated.")
+        messages.success(request, _("Category updated."))
         return redirect("owner:category_list")
     return render(request, "owner/categories/form.html", {"form": form, "title": f"Edit: {category.name}"})
 
@@ -94,7 +95,7 @@ def category_toggle(request, pk):
     category = get_object_or_404(Category, pk=pk, restaurant=restaurant)
     category.is_active = not category.is_active
     category.save(update_fields=["is_active", "updated_at"])
-    messages.success(request, f"Category is now {'active' if category.is_active else 'inactive'}.")
+    messages.success(request, _("Category is now %(state)s.") % {"state": _("active") if category.is_active else _("inactive")})
     return redirect("owner:category_list")
 
 
@@ -123,7 +124,7 @@ def category_delete(request, pk):
     category = get_object_or_404(Category, pk=pk, restaurant=restaurant)
     name = category.name
     category.delete()
-    messages.success(request, f"Category '{name}' deleted.")
+    messages.success(request, _("Category '%(name)s' deleted.") % {"name": name})
     return redirect("owner:category_list")
 
 
@@ -163,7 +164,7 @@ def item_create(request):
         item.restaurant = restaurant
         item.sort_order = restaurant.menu_items.count() + 1
         item.save()
-        messages.success(request, f"Product '{item.name}' added.")
+        messages.success(request, _("Product '%(name)s' added.") % {"name": item.name})
         return redirect("owner:item_list")
     return render(request, "owner/items/form.html", {"form": form, "title": "Add Product"})
 
@@ -177,9 +178,9 @@ def item_edit(request, pk):
         obj = form.save(commit=False)
         obj.restaurant = restaurant
         obj.save()
-        messages.success(request, "Product updated.")
+        messages.success(request, _("Product updated."))
         return redirect("owner:item_list")
-    return render(request, "owner/items/form.html", {"form": form, "title": f"Edit: {item.name}"})
+    return render(request, "owner/items/form.html", {"form": form, "title": _("Edit: %(name)s") % {"name": item.name}})
 
 
 @owner_required
@@ -189,7 +190,7 @@ def item_toggle_availability(request, pk):
     item = get_object_or_404(MenuItem, pk=pk, restaurant=restaurant)
     item.is_available = not item.is_available
     item.save(update_fields=["is_available", "updated_at"])
-    messages.success(request, f"'{item.name}' is now {'available' if item.is_available else 'unavailable'}.")
+    messages.success(request, _("'%(name)s' is now %(state)s.") % {"name": item.name, "state": _("available") if item.is_available else _("unavailable")})
     return redirect("owner:item_list")
 
 
@@ -218,7 +219,7 @@ def item_delete(request, pk):
     item = get_object_or_404(MenuItem, pk=pk, restaurant=restaurant)
     name = item.name
     item.delete()
-    messages.success(request, f"Product '{name}' deleted.")
+    messages.success(request, _("Product '%(name)s' deleted.") % {"name": name})
     return redirect("owner:item_list")
 
 

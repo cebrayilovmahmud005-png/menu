@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 from django.contrib import messages
 from django.contrib.auth import login as auth_login, logout as auth_logout
 from django.contrib.auth import views as auth_views
@@ -17,7 +18,7 @@ def login_view(request):
         if form.is_valid():
             user = form.get_user()
             auth_login(request, user)
-            messages.success(request, "Welcome back!")
+            messages.success(request, _("Welcome back!"))
             return _redirect_by_role(user)
     else:
         form = StyledAuthenticationForm(request)
@@ -26,7 +27,7 @@ def login_view(request):
 
 def logout_view(request):
     auth_logout(request)
-    messages.info(request, "You have been logged out.")
+    messages.info(request, _("You have been logged out."))
     return redirect("accounts:login")
 
 

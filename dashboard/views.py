@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.db.models import Count, Q
@@ -73,9 +74,9 @@ def restaurant_create(request):
     form = RestaurantForm(request.POST or None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
         restaurant = form.save()
-        messages.success(request, f"Restaurant '{restaurant.name}' created.")
+        messages.success(request, _("Restaurant '%(name)s' created.") % {"name": restaurant.name})
         return redirect("dashboard:restaurant_detail", pk=restaurant.pk)
-    return render(request, "dashboard/restaurants/form.html", {"form": form, "title": "Create Restaurant"})
+    return render(request, "dashboard/restaurants/form.html", {"form": form, "title": _("Create Restaurant")})
 
 
 @super_admin_required
@@ -99,9 +100,9 @@ def restaurant_edit(request, pk):
     form = RestaurantForm(request.POST or None, request.FILES or None, instance=restaurant)
     if request.method == "POST" and form.is_valid():
         form.save()
-        messages.success(request, "Restaurant updated.")
+        messages.success(request, _("Restaurant updated."))
         return redirect("dashboard:restaurant_detail", pk=restaurant.pk)
-    return render(request, "dashboard/restaurants/form.html", {"form": form, "title": f"Edit: {restaurant.name}", "restaurant": restaurant})
+    return render(request, "dashboard/restaurants/form.html", {"form": form, "title": _("Edit: %(name)s") % {"name": restaurant.name}, "restaurant": restaurant})
 
 
 @super_admin_required
@@ -110,7 +111,7 @@ def restaurant_toggle_active(request, pk):
     restaurant = get_object_or_404(Restaurant, pk=pk)
     restaurant.is_active = not restaurant.is_active
     restaurant.save(update_fields=["is_active", "updated_at"])
-    messages.success(request, f"Restaurant '{restaurant.name}' is now {'active' if restaurant.is_active else 'inactive'}.")
+    messages.success(request, _("Restaurant '%(name)s' is now %(state)s.") % {"name": restaurant.name, "state": _("active") if restaurant.is_active else _("inactive")})
     return redirect("dashboard:restaurant_detail", pk=restaurant.pk)
 
 
@@ -122,13 +123,13 @@ def restaurant_update_payment(request, pk):
     restaurant = get_object_or_404(Restaurant, pk=pk)
     new_status = request.POST.get("payment_status")
     if new_status not in dict(Restaurant.PAYMENT_CHOICES):
-        messages.error(request, "Invalid payment status.")
+        messages.error(request, _("Invalid payment status."))
         return redirect("dashboard:restaurant_detail", pk=restaurant.pk)
     restaurant.payment_status = new_status
     if new_status == "paid":
         restaurant.subscription_start = restaurant.subscription_start or timezone.now().date()
     restaurant.save(update_fields=["payment_status", "subscription_start", "updated_at"])
-    messages.success(request, "Payment status updated.")
+    messages.success(request, _("Payment status updated."))
     return redirect("dashboard:restaurant_detail", pk=restaurant.pk)
 
 
@@ -138,7 +139,7 @@ def restaurant_delete(request, pk):
     restaurant = get_object_or_404(Restaurant, pk=pk)
     name = restaurant.name
     restaurant.delete()
-    messages.success(request, f"Restaurant '{name}' deleted.")
+    messages.success(request, _("Restaurant '%(name)s' deleted.") % {"name": name})
     return redirect("dashboard:restaurant_list")
 
 
@@ -164,9 +165,9 @@ def owner_create(request):
     form = OwnerFormWithUsername(request.POST or None)
     if request.method == "POST" and form.is_valid():
         profile = form.save()
-        messages.success(request, f"Owner '{profile.user.username}' created and assigned to '{profile.restaurant.name}'.")
+        messages.success(request, _("Owner '%(name)s' created and assigned to '%(restaurant)s'.") % {"name": profile.user.username, "restaurant": profile.restaurant.name})
         return redirect("dashboard:owner_list")
-    return render(request, "dashboard/owners/form.html", {"form": form, "title": "Create Owner"})
+    return render(request, "dashboard/owners/form.html", {"form": form, "title": _("Create Owner")})
 
 
 @super_admin_required
@@ -184,9 +185,9 @@ def owner_edit(request, pk):
     form = OwnerFormWithUsername(request.POST or None, instance=profile, initial=initial)
     if request.method == "POST" and form.is_valid():
         form.save()
-        messages.success(request, "Owner updated.")
+        messages.success(request, _("Owner updated."))
         return redirect("dashboard:owner_list")
-    return render(request, "dashboard/owners/form.html", {"form": form, "title": f"Edit Owner: {profile.user.username}", "profile": profile, "editing": True})
+    return render(request, "dashboard/owners/form.html", {"form": form, "title": _("Edit Owner: %(name)s") % {"name": profile.user.username}, "profile": profile, "editing": True})
 
 
 @super_admin_required
@@ -195,7 +196,7 @@ def owner_toggle_active(request, pk):
     profile = get_object_or_404(Profile, pk=pk)
     profile.is_active_owner = not profile.is_active_owner
     profile.save(update_fields=["is_active_owner", "updated_at"])
-    messages.success(request, f"Owner '{profile.user.username}' is now {'active' if profile.is_active_owner else 'inactive'}.")
+    messages.success(request, _("Owner '%(name)s' is now %(state)s.") % {"name": profile.user.username, "state": _("active") if profile.is_active_owner else _("inactive")})
     return redirect("dashboard:owner_list")
 
 
@@ -209,7 +210,7 @@ def owner_reset_password(request, pk):
     form = SetPasswordForm(profile.user, data={"new_password1": password, "new_password2": password})
     if form.is_valid():
         form.save()
-        messages.success(request, f"Password reset for '{profile.user.username}'.")
+        messages.success(request, _("Password reset for '%(name)s'.") % {"name": profile.user.username})
     else:
         messages.error(request, " ".join(form.errors.as_text().splitlines()))
     return redirect("dashboard:owner_edit", pk=profile.pk)
